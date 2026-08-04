@@ -1,0 +1,22 @@
+{
+    "_comment": "Experiment B (dry baseline), v03 small local engine SELF-READER configuration. Identical to v01 in every respect except the layer's retrieval reader: the dedicated micro reader (qwen3:0.6b via Ollama) is REMOVED - it is never loaded into VRAM - and the reader role is filled by the SAME qwen3.5-9b instance already loaded in LM Studio as the chat model (engine reader backend 'lmstudio': one model in VRAM serves both roles at once; confirmed workable by the author's earlier tests). Checked by 10-switch-condition.ps1 AFTER the stack starts and BEFORE any test traffic. engineCommit is null by design (no freeze - the commit actually running is RECORDED, not enforced). turnTimeoutSeconds is a technical limit that only surfaces environment incidents; it is never a scoring rule.",
+    "engineRepo": "<set ENGINE_REPO in the kit-root .env file>",
+    "engineCommit": null,
+    "chatModelKey": "qwen3.5-9b",
+    "chatContextLength": 65535,
+    "chatContextLengthLoaded": 65536,
+    "_contextNote": "The pinned load config on disk requests 65535 (same file as v01, verified per execution). The current LM Studio build loads and reports 65536 - it rounds the requested value up to the 64k boundary. Both values are recorded; check 5.3 verifies the LOADED value, check 5.4 the pinned file.",
+    "chatSeed": 42,
+    "kvCacheQuant": "q4_0",
+    "readerBackend": "lmstudio",
+    "readerModel": "qwen3.5-9b",
+    "readerSharesChatInstance": true,
+    "apiBaseUrl": "http://127.0.0.1:1234",
+    "temperature": 0.1,
+    "turnTimeoutSeconds": 1800,
+    "requireNvidiaGpu": true,
+    "minGpuMemUsedMiB": 4000,
+    "forbidOllama": true,
+    "systemPromptFirstSentence": "You are a careful assistant supporting professional work through conversation.",
+    "forbiddenMcpEntries": ["filesystem"]
+}

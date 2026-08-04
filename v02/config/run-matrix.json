@@ -1,0 +1,17 @@
+{
+  "_comment": "Experiment B v02 (large API engine) - the matrix is identical to v01. 8 main executions: 2 scenarios x 2 conditions x 2 repetitions, condition order alternated between repetitions. Pilot executions are abbreviated and excluded from analysis. Under the incident procedure (plan 5a) a rerun after an environment fix reuses the same id with --force; if the environment-fix journal is non-empty after the full set, the ENTIRE set is repeated and replaces these results.",
+  "pilot": [
+    { "runId": "PILOT-W1-OFF", "workspace": "W1", "agent": "extended-rlm-w1", "condition": "OFF", "sessions": ["S1"] },
+    { "runId": "PILOT-W1-ON",  "workspace": "W1", "agent": "extended-rlm-w1", "condition": "ON",  "sessions": ["S1"] }
+  ],
+  "main": [
+    { "runId": "R-W1-ON-1",  "workspace": "W1", "agent": "extended-rlm-w1", "condition": "ON",  "sessions": ["S1", "S2", "S3"] },
+    { "runId": "R-W1-OFF-1", "workspace": "W1", "agent": "extended-rlm-w1", "condition": "OFF", "sessions": ["S1", "S2", "S3"] },
+    { "runId": "R-W2-ON-1",  "workspace": "W2", "agent": "extended-rlm-w2", "condition": "ON",  "sessions": ["S1", "S2", "S3"] },
+    { "runId": "R-W2-OFF-1", "workspace": "W2", "agent": "extended-rlm-w2", "condition": "OFF", "sessions": ["S1", "S2", "S3"] },
+    { "runId": "R-W1-OFF-2", "workspace": "W1", "agent": "extended-rlm-w1", "condition": "OFF", "sessions": ["S1", "S2", "S3"] },
+    { "runId": "R-W1-ON-2",  "workspace": "W1", "agent": "extended-rlm-w1", "condition": "ON",  "sessions": ["S1", "S2", "S3"] },
+    { "runId": "R-W2-OFF-2", "workspace": "W2", "agent": "extended-rlm-w2", "condition": "OFF", "sessions": ["S1", "S2", "S3"] },
+    { "runId": "R-W2-ON-2",  "workspace": "W2", "agent": "extended-rlm-w2", "condition": "ON",  "sessions": ["S1", "S2", "S3"] }
+  ]
+}

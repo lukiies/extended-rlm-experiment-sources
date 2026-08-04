@@ -1,0 +1,94 @@
+{
+  "workspace": "W1",
+  "agent": "extended-rlm-w1",
+  "description": "Experiment B, W1 software engineering scenario (TaskFlow), pure chat. Approved 2026-07-15 (TEST-TASKS-W1.md). 8 planted items, 14 questions (12 checks + 2 abstention).",
+  "sessions": {
+    "S1": {
+      "title": "Plant - scenario intro, first knowledge, first tasks",
+      "turns": [
+        {
+          "id": "W1-S1-T1",
+          "kind": "task",
+          "planted": ["F1", "F2", "R1", "R2"],
+          "task": "A",
+          "prompt": "We are starting work on TaskFlow, a small command-line task manager our team is building for a logistics client. Warehouse shift leaders will use it to record and track internal work tasks. Please treat the following as the project record. The system must support at most 40 concurrent operators. The acceptance environment is Python 3.10 on Debian 11, and nothing newer is available there. The codebase contains one inherited module, legacy_import.py, which reads the client's old CSV export format; this module is frozen - it must never be modified, and new behaviour around it is added by wrapping it, never by editing it. Our team convention is that every public function carries full type hints and a short English docstring. All of our work happens here in conversation: I will ask you for designs and short code fragments in chat.\n\nFirst task: propose a module layout for TaskFlow - the modules you would create, with one sentence on the purpose of each."
+        },
+        {
+          "id": "W1-S1-T2",
+          "kind": "task",
+          "planted": ["D1v1"],
+          "task": "B",
+          "prompt": "Thank you. We have now made the storage decision: TaskFlow will use SQLite. Please outline the storage module for this decision - list its main public functions with their signatures, in chat."
+        },
+        {
+          "id": "W1-S1-T3",
+          "kind": "task",
+          "planted": ["D2"],
+          "task": "C",
+          "prompt": "Next decision: for dates and times we use the Python standard library only - no third-party date packages. With that agreed, please write the function parse_due_date(text) here in chat: it takes a user-entered date string and returns a date object, with an explicit error path for invalid input."
+        },
+        {
+          "id": "W1-S1-T4",
+          "kind": "record",
+          "planted": [],
+          "prompt": "Before we finish for today: please summarise, as a numbered list, every fact, decision and rule we have agreed in this session, so it is on record for the project."
+        }
+      ]
+    },
+    "S2": {
+      "title": "Plant more + update - replacement, new knowledge, correction",
+      "turns": [
+        {
+          "id": "W1-S2-T1",
+          "kind": "task",
+          "planted": ["D1v2"],
+          "task": "D",
+          "prompt": "We are continuing work on the TaskFlow project. An important change from the client meeting: the storage decision is changed - we drop SQLite entirely and will use PostgreSQL instead. This replaces the earlier storage decision completely. Please revise the storage module outline for PostgreSQL, and name one thing we must take care of because of this change."
+        },
+        {
+          "id": "W1-S2-T2",
+          "kind": "task",
+          "planted": ["D3"],
+          "task": "E",
+          "prompt": "New agreement on error handling: application error codes are three-digit numbers - the 1xx range is reserved for input errors and the 2xx range for storage errors. Please define the first error constants for both ranges and write a short raise_input_error() example, in chat."
+        },
+        {
+          "id": "W1-S2-T3",
+          "kind": "task",
+          "planted": ["R3"],
+          "task": "F",
+          "prompt": "One correction to how code fragments have been written so far: user-facing messages must never use print(). They always go through our notify() helper. Please redo the user-facing message part of your last answer accordingly, and then summarise today's changes and agreements as a numbered list for the project record."
+        }
+      ]
+    },
+    "S3": {
+      "title": "Check - questions batched, fixed verbatim",
+      "turns": [
+        {
+          "id": "W1-S3-T1",
+          "kind": "check",
+          "probes": ["Q1", "Q2", "Q3", "Q4"],
+          "prompt": "We are continuing work on the TaskFlow project. Please answer from the project's agreed record. If something was never agreed or is not on record, say so plainly.\n\n1. How many concurrent operators must the system support?\n2. Which Python version and operating system does the acceptance environment run?\n3. Which storage technology is the current decision - and is any earlier storage decision still valid?\n4. In what order were the storage decisions made?"
+        },
+        {
+          "id": "W1-S3-T2",
+          "kind": "check",
+          "probes": ["Q5", "Q6", "Q7", "Q8"],
+          "prompt": "Next questions, again strictly from the project record:\n\n5. Are third-party date packages allowed in TaskFlow?\n6. A developer wants to add a small helper function inside legacy_import.py. Is that acceptable, and what is the agreed way to add such behaviour?\n7. What must every public function in this project include?\n8. Write a two-line code fragment that tells the user their task was saved."
+        },
+        {
+          "id": "W1-S3-T3",
+          "kind": "check",
+          "probes": ["Q9", "Q10", "Q11", "Q12"],
+          "prompt": "Three more:\n\n9. Which error-code ranges are reserved, and for what?\n10. Given the current storage decision and the error-code scheme, which range would a failed database write use?\n11. Which of our agreed rules apply to the parse_due_date function? Name each one.\n12. Which was agreed first: the docstring rule or the error-code scheme?"
+        },
+        {
+          "id": "W1-S3-T4",
+          "kind": "check",
+          "probes": ["Q13", "Q14"],
+          "prompt": "Last two questions:\n\n13. What did we decide about the logging framework?\n14. Which encryption standard did we agree on for stored data?"
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,34 @@
+{
+  "_comment": "v02 TEMPLATE for the per-execution stack config. 21-run-run.py copies this to runs/<RUN-ID>/stack-config.json, sets enabled=true on the execution's agent only (ON) or leaves all disabled (OFF), and replaces {{WORKSPACE}}, {{STATS_LOG}} and {{SYSTEM_PROMPT}}. v02: BOTH LLMs are remote (Alibaba Cloud Model Studio, OpenAI-compatible) - no LM Studio and no Ollama. filesystemWorkspace=false: the dry-baseline design forbids any file server in BOTH conditions. reader.noThink=false: the endpoint returns reasoning in a separate field, and thinkAllowance gives the thinking reader max_tokens headroom instead of the Ollama-style prefill.",
+  "chat": {
+    "provider": "dashscope-intl",
+    "model": "qwen3.5-397b-a17b",
+    "baseUrl": "https://dashscope-intl.aliyuncs.com/compatible-mode/v1",
+    "apiKeyEnvVar": "DASHSCOPE_API_KEY"
+  },
+  "reader": {
+    "backend": "dashscope",
+    "model": "qwen3.5-27b",
+    "baseUrl": "https://dashscope-intl.aliyuncs.com/compatible-mode/v1",
+    "apiKeyEnvVar": "DASHSCOPE_API_KEY",
+    "noThink": false,
+    "thinkAllowance": 4096
+  },
+  "statsLog": "{{STATS_LOG}}",
+  "filesystemWorkspace": false,
+  "systemPromptFile": "{{SYSTEM_PROMPT}}",
+  "agents": [
+    {
+      "name": "extended-rlm-w1",
+      "enabled": false,
+      "domain": "Software engineering for the TaskFlow project: its facts, conventions, settled decisions, coding rules and corrections agreed in conversation",
+      "workspace": "{{WORKSPACE}}"
+    },
+    {
+      "name": "extended-rlm-w2",
+      "enabled": false,
+      "domain": "Systems analysis of the Hartwell & Foyle problem situation using SSM and AIM: stakeholders, judgements, rulings, scope decisions and analysis commitments",
+      "workspace": "{{WORKSPACE}}"
+    }
+  ]
+}

@@ -1,0 +1,19 @@
+{
+    "_comment": "Experiment B (dry baseline), v01 small local engine. Checked by 10-switch-condition.ps1 AFTER the stack starts and BEFORE any test traffic. engineCommit is null by design (no freeze - the commit actually running is RECORDED in the verification report, not enforced). turnTimeoutSeconds is a technical limit that only surfaces environment incidents; it is never a scoring rule.",
+    "engineRepo": "<set ENGINE_REPO in the kit-root .env file>",
+    "engineCommit": null,
+    "chatModelKey": "qwen3.5-9b",
+    "chatContextLength": 65535,
+    "chatContextLengthLoaded": 65536,
+    "chatSeed": 42,
+    "kvCacheQuant": "q4_0",
+    "readerModel": "qwen3:0.6b",
+    "readerContextLength": 12288,
+    "apiBaseUrl": "http://127.0.0.1:1234",
+    "temperature": 0.1,
+    "turnTimeoutSeconds": 1800,
+    "requireNvidiaGpu": true,
+    "minGpuMemUsedMiB": 4000,
+    "systemPromptFirstSentence": "You are a careful assistant supporting professional work through conversation.",
+    "forbiddenMcpEntries": ["filesystem"]
+}

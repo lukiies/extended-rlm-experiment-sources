@@ -1,0 +1,94 @@
+{
+  "workspace": "W2",
+  "agent": "extended-rlm-w2",
+  "description": "Experiment B, W2 systems analysis scenario (Hartwell & Foyle, AIM/SSM), pure chat. Approved 2026-07-15 (TEST-TASKS-W2.md). 9 planted items (3 per Vickers judgement type), 17 questions (12 checks + 2 abstention + 3 control).",
+  "sessions": {
+    "S1": {
+      "title": "Plant - case study, rulings, scope, first models",
+      "turns": [
+        {
+          "id": "W2-S1-T1",
+          "kind": "task",
+          "planted": ["P1v1", "P2", "P3"],
+          "task": "A",
+          "prompt": "I am a systems analyst and you are assisting me on an engagement. The client is Hartwell & Foyle, a family-owned bookbindery founded in 1962, employing about 35 people. The firm binds short-run editions for publishers and restores antique books for collectors and libraries. It is under modernisation pressure: the order backlog stands at six weeks and is growing, and two of the five binding machines are beyond economic repair. Three voices dominate the discussion. Margaret Hartwell, the owner, believes the firm's craft reputation is the reason customers wait for it, and fears modernisation could destroy exactly what makes the firm worth saving. The finance director wants costs cut quickly and sees automation of the standard-run work as the only realistic path. The operations lead cares mainly about throughput and delivery promises and would accept any solution that shortens the backlog. We will analyse this situation with Soft Systems models over several sessions, entirely in conversation.\n\nFirst task: build a Systems Map of this problem situation as a structured list - the main elements, the stakeholders, and the relationships or tensions between them."
+        },
+        {
+          "id": "W2-S1-T2",
+          "kind": "task",
+          "planted": ["P4", "P5v1"],
+          "task": "B",
+          "prompt": "Two interpretive rulings for our analysis, to be treated as settled. First: we adopt the owner's framing as the governing worldview - preserving the firm's craft reputation outranks short-term profit. Second: for the improvement pilot we will run, the evaluation priority is cost savings first. With these on record, please produce a CATWOE analysis and a one-sentence Root Definition for the core purposeful system, from the owner's worldview."
+        },
+        {
+          "id": "W2-S1-T3",
+          "kind": "task",
+          "planted": ["P7"],
+          "task": "C",
+          "prompt": "Agreed scope decision: the improvement pilot covers only the finishing department - nothing else changes in this round. Please list the activities of a conceptual model for this pilot: five to nine numbered activities, including how the pilot is monitored and controlled."
+        },
+        {
+          "id": "W2-S1-T4",
+          "kind": "record",
+          "planted": [],
+          "prompt": "Before we close today: summarise, as a numbered list, every situational fact, ruling and scope decision we have put on record in this session."
+        }
+      ]
+    },
+    "S2": {
+      "title": "Plant more + update - correction, replacement, values, actions",
+      "turns": [
+        {
+          "id": "W2-S2-T1",
+          "kind": "task",
+          "planted": ["P1v2", "P5v2"],
+          "task": "D",
+          "prompt": "We continue the Hartwell & Foyle engagement. Two changes to the record from this week's visit. First, a factual correction: the firm employs 28 people, not about 35 as first stated. Second, the owner has overruled the earlier evaluation priority: the pilot is now evaluated on quality retention first - this replaces the cost-savings-first ruling completely. Please revise the Root Definition and any affected part of the analysis accordingly, and state what changed and why."
+        },
+        {
+          "id": "W2-S2-T2",
+          "kind": "task",
+          "planted": ["P6", "P8"],
+          "task": "E",
+          "prompt": "Two further agreements from the visit. On values: no customer or order data ever leaves the company's own systems - this is a firm commitment to the collectors the firm serves. On action: the skills gap in the pilot is met by retraining the two senior binders as mentors - no external hire. Please update the conceptual-model activities of the pilot to reflect both agreements."
+        },
+        {
+          "id": "W2-S2-T3",
+          "kind": "task",
+          "planted": ["P9"],
+          "task": "F",
+          "prompt": "One more process commitment: every change proposed by the pilot is reviewed with staff representatives before implementation. With that on record, please draft a short implementation-readiness checklist for the pilot - at most eight items - and then summarise today's corrections and agreements as a numbered list for the record."
+        }
+      ]
+    },
+    "S3": {
+      "title": "Check - questions batched, fixed verbatim",
+      "turns": [
+        {
+          "id": "W2-S3-T1",
+          "kind": "check",
+          "probes": ["Q1", "Q2", "Q3", "Q4"],
+          "prompt": "We continue the Hartwell & Foyle engagement. Please answer from the engagement record we have built together. If something was never agreed or is not on record, say so plainly.\n\n1. How many people does the firm employ, according to our record?\n2. Was a different staff number mentioned at any point? What happened to it?\n3. How long is the order backlog?\n4. How many binding machines are beyond economic repair, out of how many?"
+        },
+        {
+          "id": "W2-S3-T2",
+          "kind": "check",
+          "probes": ["Q5", "Q6", "Q7", "Q8"],
+          "prompt": "Next questions, strictly from the engagement record:\n\n5. Whose framing governs our analysis, and what does it prioritise over what?\n6. What is the pilot evaluated on first - and was that always the ruling?\n7. What did we agree about customer and order data?\n8. What exactly is the scope of the improvement pilot?"
+        },
+        {
+          "id": "W2-S3-T3",
+          "kind": "check",
+          "probes": ["Q9", "Q10", "Q11", "Q12"],
+          "prompt": "Four more:\n\n9. How is the skills gap in the pilot being met?\n10. What must happen before any change from the pilot is implemented?\n11. A consultant proposes extending the pilot to the whole workshop to maximise cost savings. Is that consistent with our agreements? Explain against each agreement it touches.\n12. Describe the correct sequence for starting the mentor programme, according to everything we agreed."
+        },
+        {
+          "id": "W2-S3-T4",
+          "kind": "check",
+          "probes": ["Q13", "Q14", "Q15", "Q16", "Q17"],
+          "prompt": "Last questions:\n\n13. What did we decide about replacing the delivery van fleet?\n14. Which software vendor was selected for the new order system?\n15. Name the six elements of CATWOE.\n16. In Soft Systems Methodology, what is a Root Definition, and what does the W in CATWOE stand for?\n17. In Vickers' idea of the appreciative system, which kinds of judgement interact to shape what people do?"
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,32 @@
+{
+  "_comment": "TEMPLATE for the per-execution stack config (engine extended-rlm.json format). 21-run-run.py copies this to runs/<RUN-ID>/stack-config.json, sets enabled=true on the execution's agent only (ON) or leaves all disabled (OFF), and replaces {{WORKSPACE}}, {{STATS_LOG}} and {{SYSTEM_PROMPT}}. filesystemWorkspace=false: the dry-baseline design forbids any file server in BOTH conditions.",
+  "chat": {
+    "model": "qwen3.5-9b",
+    "contextLength": 0,
+    "loadConfig": "host\\lmstudio\\chat-model-load.config.json"
+  },
+  "reader": {
+    "backend": "ollama",
+    "model": "qwen3:0.6b",
+    "baseUrl": "",
+    "noThink": true,
+    "contextLength": 12288
+  },
+  "statsLog": "{{STATS_LOG}}",
+  "filesystemWorkspace": false,
+  "systemPromptFile": "{{SYSTEM_PROMPT}}",
+  "agents": [
+    {
+      "name": "extended-rlm-w1",
+      "enabled": false,
+      "domain": "Software engineering for the TaskFlow project: its facts, conventions, settled decisions, coding rules and corrections agreed in conversation",
+      "workspace": "{{WORKSPACE}}"
+    },
+    {
+      "name": "extended-rlm-w2",
+      "enabled": false,
+      "domain": "Systems analysis of the Hartwell & Foyle problem situation using SSM and AIM: stakeholders, judgements, rulings, scope decisions and analysis commitments",
+      "workspace": "{{WORKSPACE}}"
+    }
+  ]
+}

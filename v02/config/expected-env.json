@@ -1,0 +1,28 @@
+{
+    "_comment": "Experiment B (dry baseline), v02 large API engine. Checked by scripts\\12-verify-execution.py BEFORE any test traffic of each execution. Engine-size change vs v01: chat qwen3.5-9b (local, LM Studio) -> qwen3.5-397b-a17b and reader qwen3:0.6b (local, Ollama) -> qwen3.5-27b, both served by Alibaba Cloud Model Studio (international/Singapore) through the stateless OpenAI-compatible chat-completions endpoint. The API key comes from DASHSCOPE_API_KEY - filled into the kit-root .env file, or (with that line left empty) from the environment variable (process env first, then the user-scope registry value). engineCommit is null by design (no freeze - the commit actually running is RECORDED in the verification report, not enforced). turnTimeoutSeconds is a technical limit that only surfaces environment incidents; it is never a scoring rule; the client socket timeout equals this full limit. requireNvidiaGpu is false: the engine is remote; in its place each execution records the documented statelessness of the endpoint plus a reference to the step-01 memory-probe evidence.",
+    "engineRepo": "<set ENGINE_REPO in the kit-root .env file>",
+    "engineCommit": null,
+    "chatProvider": "dashscope-intl",
+    "chatModelKey": "qwen3.5-397b-a17b",
+    "chatApiKeyEnvVar": "DASHSCOPE_API_KEY",
+    "apiBaseUrl": "https://dashscope-intl.aliyuncs.com/compatible-mode/v1",
+    "chatContextLength": "provider-managed (recorded, not enforced)",
+    "chatSeed": 42,
+    "temperature": 0.1,
+    "thinkingEnabled": true,
+    "readerModel": "qwen3.5-27b",
+    "readerProvider": "dashscope-intl",
+    "readerBaseUrl": "https://dashscope-intl.aliyuncs.com/compatible-mode/v1",
+    "readerApiKeyEnvVar": "DASHSCOPE_API_KEY",
+    "turnTimeoutSeconds": 1800,
+    "requireNvidiaGpu": false,
+    "statelessnessNote": "The endpoint is a stateless OpenAI-compatible chat-completions API: every request carries only the current session's messages, and no conversation, session or response identifier of any kind is sent. Provider-side memory or chat-history features are not used; the step-01 memory probe verifies this empirically before any measured execution.",
+    "systemPromptFirstSentence": "You are a careful assistant supporting professional work through conversation.",
+    "forbiddenMcpEntries": ["filesystem"],
+    "pricesPerMillionUsd": {
+        "_comment": "Alibaba Cloud Model Studio Singapore-region prices per 1M tokens, as recorded from the pricing page on 2026-07-11 - estimate only, for the interim cost readouts.",
+        "qwen3.5-397b-a17b": { "in": 0.60, "out": 3.60 },
+        "qwen3.5-27b": { "in": 0.30, "out": 2.40 }
+    },
+    "costStopThresholdUsd": 15.0
+}
